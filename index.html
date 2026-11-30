@@ -74,7 +74,7 @@
   .sticker { position: absolute; width: 104px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.28)); z-index: 3; }
   @media (min-width: 901px) and (hover: hover) { .hero-phones .sticker { animation: bob 6s ease-in-out infinite; } }
   @keyframes bob { 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
-  @media (prefers-reduced-motion: reduce) { .sticker, .strip-track { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .sticker { animation: none !important; } .strip-track { animation-duration: 140s; } }
   @media (max-width: 900px) {
     .hero .wrap { grid-template-columns: 1fr; text-align: center; }
     .hero p.lead { margin-left: auto; margin-right: auto; }
@@ -90,14 +90,18 @@
   .phone { border-radius: 46px; background: #121212; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #3a3a3a; }
   .phone img { border-radius: 38px; width: 100%; height: auto; aspect-ratio: 590 / 1279; background: #f4f1ea; }
 
-  /* Stripe med middager */
-  .strip { background: var(--night); padding: 26px 0 34px; overflow: hidden; position: relative; }
-  .strip p { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.6); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 18px; }
-  .strip-track { display: flex; gap: 16px; width: max-content; animation: slide 60s linear infinite; }
-  .strip figure { margin: 0; width: 170px; }
-  .strip figure img { width: 170px; height: 170px; border-radius: 24px; object-fit: cover; }
-  .strip figcaption { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; margin-top: 8px; line-height: 1.3; }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  /* Stripe med middager: glir sakte og jevnt, laget som dagkortene i appen */
+  .strip { background: var(--night); padding: 30px 0 38px; overflow: hidden; position: relative; z-index: 1; contain: paint; }
+  .strip h3 { position: relative; z-index: 1; text-align: center; color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 0 16px 20px; }
+  .strip h3 span { color: var(--beige); }
+  .strip-track { display: flex; width: max-content; animation: slide 70s linear infinite; will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden; }
+  @media (hover: hover) { .strip:hover .strip-track { animation-play-state: paused; } }
+  .day { flex: none; margin-right: 14px; width: 178px; background: var(--cream); border-radius: 22px; padding: 8px 8px 12px; color: var(--ink); }
+  .day img { display: block; width: 162px; height: 162px; border-radius: 16px; object-fit: cover; background: #e9e4d8; }
+  .day small { display: block; margin: 10px 6px 2px; color: var(--green); font-size: 12px; font-weight: 800; }
+  .day b { display: block; margin: 0 6px; font-size: 15px; line-height: 1.3; font-weight: 700; min-height: 39px; }
+  @keyframes slide { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  @media (max-width: 600px) { .day { width: 150px; } .day img { width: 134px; height: 134px; } .strip-track { animation-duration: 55s; } }
 
   section { padding: 96px 0; }
 
@@ -202,7 +206,7 @@
       </div>
     </div>
     <div class="strip" style="margin-top:30px">
-      <p>Middager fra ekte planer i appen</p>
+      <h3>Slik kan en uke <span>se ut</span></h3>
       <div class="strip-track" data-strip></div>
     </div>
   </section>
@@ -406,7 +410,7 @@
   document.querySelectorAll('[data-badges]').forEach((el) => { el.innerHTML = badges; });
   if (PLAY_LIVE) document.querySelector('[data-android]').innerHTML = `Ja. <a href="${PLAY}">Last den ned på Google Play</a>.`;
 
-  // Middagsstripa (dobbel, så den går rundt uten opphold)
+  // Middagsstripa: to uker med middager, lagt etter hverandre to ganger så den går rundt uten opphold
   const dishes = [
     ['lasagne', 'Lasagne'], ['kyllingklubber', 'Sprø kyllingklubber med ris'], ['pizza', 'Hjemmelaget pizza'],
     ['fiskekaker', 'Fiskekaker med potet og gulrot'], ['bolognese', 'Spaghetti bolognese'], ['butterchicken', 'Butter chicken med ris'],
@@ -414,8 +418,10 @@
     ['kyllinggryte', 'Kyllinggryte med sopp'], ['hamburger', 'Hjemmelagde hamburgere'], ['gulasj', 'Gulasjsuppe med brød'],
     ['fiskegrateng', 'Fiskegrateng'], ['enchiladas', 'Kyllingenchiladas i form'],
   ];
-  const fig = ([id, name]) => `<figure><img src="img/mat/${id}.jpg" alt="${name}" loading="lazy" width="170" height="170"><figcaption>${name}</figcaption></figure>`;
-  document.querySelector('[data-strip]').innerHTML = dishes.map(fig).join('') + dishes.map(fig).join('');
+  const days = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
+  // Bildene lastes med en gang (ikke «lazy»), så kortene aldri hopper mens stripa glir
+  const card = ([id, name], i) => `<div class="day"><img src="img/mat/${id}.jpg" alt="${name}" width="360" height="360" decoding="async"><small>${days[i % 7]}</small><b>${name}</b></div>`;
+  document.querySelector('[data-strip]').innerHTML = dishes.map(card).join('') + dishes.map(card).join('');
 
   const stores = ['Rema 1000', 'Kiwi', 'Extra', 'Coop Prix', 'Coop Mega', 'Obs', 'Meny', 'Spar', 'Joker', 'Bunnpris'];
   document.querySelector('[data-stores]').innerHTML = stores.map((s) => `<span class="chip">${s}</span>`).join('');
