@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bånn appetitt – middag hele uka, innenfor budsjettet</title>
+<meta name="description" content="Bånn appetitt lager ukas middager og handleliste ut fra pengene du har, hvor mange dere er og butikken du handler i. Gratis på App Store.">
+<meta property="og:title" content="Bånn appetitt – middag hele uka, innenfor budsjettet">
+<meta property="og:description" content="Ukesmeny og handleliste etter budsjettet ditt og butikken du handler i.">
+<meta property="og:image" content="https://bannappetitt.no/img/deling.jpg">
+<meta property="og:url" content="https://bannappetitt.no/">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6830623007">
+<meta name="theme-color" content="#1F5133">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  @font-face { font-family: 'Jakarta'; src: url('fonts/PlusJakartaSans_400Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Jakarta'; src: url('fonts/PlusJakartaSans_500Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Jakarta'; src: url('fonts/PlusJakartaSans_700Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Jakarta'; src: url('fonts/PlusJakartaSans_800ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+  :root {
+    --green: #1F5133; --green-2: #2C6B45; --ink: #17251B; --soft: #546258; --muted: #7A867D;
+    --cream: #F6F4EE; --card: #FFFFFF; --beige: #EAD5BA; --mint: #E2EEDC; --line: #E6E2D8;
+    --night: #0E0F0E; --radius: 28px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Jakarta', -apple-system, system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.08; }
+  h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; }
+  h3 { font-size: 24px; font-weight: 800; }
+  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+  .lead { font-size: 19px; color: var(--soft); max-width: 560px; }
+
+  /* Topp */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .25s, box-shadow .25s; }
+  header.solid { background: rgba(246,244,238,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; color: #fff; }
+  header.solid .brand { color: var(--ink); }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: rgba(255,255,255,.88); }
+  header.solid nav a { color: var(--soft); }
+  nav a.cta { background: #fff; color: var(--green); padding: 9px 18px; border-radius: 999px; font-weight: 700; }
+  header.solid nav a.cta { background: var(--green); color: #fff; }
+  @media (max-width: 760px) { nav a:not(.cta) { display: none; } }
+
+  /* Toppbilde: samme matbilde som i appen, uskarpt og mørklagt */
+  .hero { position: relative; overflow: hidden; color: #fff; background: var(--night); padding: 130px 0 0; }
+  .hero::before { content: ''; position: absolute; inset: -40px; background: url('img/bakgrunn.jpg') center/cover; filter: blur(22px); transform: scale(1.1); opacity: .9; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,15,14,.45) 0%, rgba(14,15,14,.55) 55%, rgba(14,15,14,.85) 100%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 800; }
+  .hero h1 span { color: var(--beige); }
+  .hero p.lead { color: rgba(255,255,255,.85); margin: 22px 0 30px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 14px; padding: 9px 18px 9px 14px; min-width: 178px; transition: transform .15s; }
+  .store:hover { transform: translateY(-2px); }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store small { display: block; font-size: 11px; line-height: 1.1; opacity: .85; }
+  .store b { display: block; font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  .store.soon { opacity: .55; pointer-events: none; }
+  .note { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.7); }
+  .hero-phones { position: relative; height: 690px; }
+  .hero-phones .phone { position: absolute; width: 262px; }
+  .hero-phones .p1 { left: 4%; top: 40px; transform: rotate(-7deg); z-index: 2; }
+  .hero-phones .p2 { left: 48%; top: 100px; transform: rotate(6deg); }
+  .sticker { position: absolute; width: 104px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.28)); z-index: 3; }
+  @media (min-width: 901px) and (hover: hover) { .hero-phones .sticker { animation: bob 6s ease-in-out infinite; } }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+  @media (prefers-reduced-motion: reduce) { .sticker, .strip-track { animation: none !important; } }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .badges { justify-content: center; }
+    .hero-phones { height: 500px; max-width: 420px; margin: 0 auto; width: 100%; }
+    .hero-phones .phone { width: 210px; }
+    .hero-phones .p1 { left: 2%; top: 20px; }
+    .hero-phones .p2 { left: auto; right: 2%; top: 70px; }
+    .sticker { width: 76px; }
+  }
+
+  /* Telefonramme rundt skjermbildene */
+  .phone { border-radius: 46px; background: #121212; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #3a3a3a; }
+  .phone img { border-radius: 38px; width: 100%; height: auto; aspect-ratio: 590 / 1279; background: #f4f1ea; }
+
+  /* Stripe med middager */
+  .strip { background: var(--night); padding: 26px 0 34px; overflow: hidden; position: relative; }
+  .strip p { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.6); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 18px; }
+  .strip-track { display: flex; gap: 16px; width: max-content; animation: slide 60s linear infinite; }
+  .strip figure { margin: 0; width: 170px; }
+  .strip figure img { width: 170px; height: 170px; border-radius: 24px; object-fit: cover; }
+  .strip figcaption { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; margin-top: 8px; line-height: 1.3; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section { padding: 96px 0; }
+
+  /* Tre steg */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 46px; }
+  .step { background: var(--card); border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); position: relative; }
+  .step .num { width: 46px; height: 46px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; font-weight: 800; font-size: 19px; margin-bottom: 18px; }
+  .step p { color: var(--soft); margin: 10px 0 0; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Funksjoner, annenhver side */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 44px 0; }
+  .feature + .feature { border-top: 1px solid var(--line); }
+  .feature.flip .shot { order: -1; }
+  .feature ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+  .feature li { display: flex; gap: 10px; align-items: flex-start; color: var(--soft); }
+  .feature li::before { content: ''; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5133' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .shot { position: relative; display: flex; justify-content: center; }
+  .shot .blob { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--beige); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .shot.mint .blob { background: var(--mint); }
+  .shot .phone { position: relative; width: 280px; transform: rotate(-4deg); }
+  .feature.flip .shot .phone { transform: rotate(4deg); }
+  .shot .sticker { width: 96px; }
+  @media (max-width: 860px) {
+    .feature { grid-template-columns: 1fr; gap: 34px; text-align: left; }
+    .feature.flip .shot { order: 0; }
+    .shot .blob { width: 300px; height: 300px; }
+    .shot .phone { width: 230px; }
+  }
+
+  /* Sparing */
+  .save { background: var(--green); color: #fff; border-radius: 40px; padding: 64px 48px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .save .big { font-size: clamp(46px, 7vw, 84px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--beige); }
+  .save p { color: rgba(255,255,255,.85); }
+  .save small { color: rgba(255,255,255,.6); font-size: 13px; }
+  .save .money { width: 210px; justify-self: center; filter: drop-shadow(0 20px 24px rgba(0,0,0,.3)); transform: rotate(-8deg); }
+  @media (max-width: 760px) { .save { grid-template-columns: 1fr; padding: 44px 26px; text-align: center; } .save .money { width: 140px; } }
+
+  /* Tilpasset */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; }
+  .chip img { width: 22px; height: 22px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 46px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .tile p { color: var(--soft); margin: 10px 0 0; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* Spørsmål */
+  .faq { max-width: 780px; margin: 40px auto 0; display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0 24px; }
+  summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; padding: 20px 30px 20px 0; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0; top: 16px; font-size: 26px; font-weight: 500; color: var(--green); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 20px; color: var(--soft); }
+
+  /* Siste oppfordring */
+  .final { position: relative; overflow: hidden; background: var(--night); color: #fff; text-align: center; border-radius: 40px; padding: 80px 24px; }
+  .final::before { content: ''; position: absolute; inset: -40px; background: url('img/bakgrunn.jpg') center 30%/cover; filter: blur(26px); opacity: .55; }
+  .final > * { position: relative; }
+  .final p { color: rgba(255,255,255,.8); margin: 16px auto 30px; max-width: 520px; }
+  .final .badges { justify-content: center; }
+
+  footer { padding: 56px 0 46px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-start; }
+  footer a { color: var(--soft); text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--green); }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .center { text-align: center; }
+  .center .lead { margin: 18px auto 0; }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">Bånn appetitt</a>
+    <nav>
+      <a href="#slik">Slik fungerer det</a>
+      <a href="#funksjoner">Funksjoner</a>
+      <a href="#sporsmal">Spørsmål</a>
+      <a class="cta" href="#last-ned">Last ned</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Middag hele uka.<br><span>Innenfor budsjettet.</span></h1>
+        <p class="lead">Bånn appetitt lager ukas middager og handleliste ut fra pengene du har, hvor mange dere er og butikken du handler i.</p>
+        <div class="badges" data-badges></div>
+        <p class="note">Gratis å laste ned · Ingen konto nødvendig</p>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone p1"><img src="img/1-home.jpg" alt="" width="590" height="1279"></div>
+        <div class="phone p2"><img src="img/2-plan.jpg" alt="" width="590" height="1279"></div>
+        <img class="sticker" src="img/emoji/pizza.png" alt="" style="left:-2%;top:330px;--r:-10deg">
+        <img class="sticker" src="img/emoji/money_bag.png" alt="" style="right:2%;top:20px;animation-delay:-2s">
+        <img class="sticker" src="img/emoji/shopping_cart.png" alt="" style="right:-1%;top:470px;animation-delay:-4s">
+      </div>
+    </div>
+    <div class="strip" style="margin-top:30px">
+      <p>Middager fra ekte planer i appen</p>
+      <div class="strip-track" data-strip></div>
+    </div>
+  </section>
+
+  <section id="slik">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Slik fungerer det</div>
+        <h2>Slutt å lure på hva det blir til middag</h2>
+        <p class="lead">Fortell appen hva du har å rutte med, så tar Bånn appetitt resten.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Sett budsjettet</h3>
+          <p>Velg hvor mange som spiser, hvor lenge du handler for, hva du har å bruke og hvilken butikk du handler i. Allergier og det du ikke liker holdes unna.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Få hele planen</h3>
+          <p>På sekunder får du populære hverdagsmiddager for hele perioden, med bilde, pris per porsjon og oppskrift steg for steg.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Handle etter lista</h3>
+          <p>Handlelista er sortert etter avdeling i butikken. Kryss av det du har hjemme, så trekkes prisen fra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funksjoner" style="padding-top:20px">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <div class="eyebrow">Ukesmenyen</div>
+          <h2>Hele uka planlagt – og du ser hva den koster</h2>
+          <p class="lead" style="margin-top:18px">Øverst ser du budsjettet og hvor mye du har igjen. Under ligger middagene dag for dag. Trykk på en dag for oppskriften.</p>
+          <ul>
+            <li>Planer som varer helt til lønning, med hvor mye du har igjen per dag</li>
+            <li>Frokost og lunsj også, om du vil</li>
+            <li>Nye forslag med ett trykk</li>
+          </ul>
+        </div>
+        <div class="shot"><div class="blob"></div><div class="phone"><img src="img/2-plan.jpg" alt="Handleplanen i Bånn appetitt med budsjett og middager" loading="lazy" width="590" height="1279"></div><img class="sticker" src="img/emoji/cooking.png" alt="" style="right:12%;top:-10px"></div>
+      </div>
+
+      <div class="feature flip">
+        <div>
+          <div class="eyebrow">Ukens tilbud</div>
+          <h2>Ekte tilbud fra butikkene dine</h2>
+          <p class="lead" style="margin-top:18px">Hver uke finner vi varer som er billigere enn vanlig i de norske dagligvarekjedene, og bruker dem i planen din.</p>
+          <ul>
+            <li>Se hva varen pleier å koste, og hvor mye du sparer</li>
+            <li>Middager med tilbud er merket i planen</li>
+          </ul>
+        </div>
+        <div class="shot mint"><div class="blob"></div><div class="phone"><img src="img/7-offers.jpg" alt="Ukens tilbud i Bånn appetitt" loading="lazy" width="590" height="1279"></div><img class="sticker" src="img/emoji/taco.png" alt="" style="left:10%;top:20px"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="eyebrow">Handlelista</div>
+          <h2>Klar til butikken, sortert etter avdeling</h2>
+          <p class="lead" style="margin-top:18px">Du går rett gjennom butikken uten å gå tilbake. Kryss av underveis, og del lista med dem du bor med.</p>
+          <ul>
+            <li>Kryss av det du har hjemme – prisen trekkes fra</li>
+            <li>Legg til egne varer, som kaffe og bleier</li>
+            <li>Alle i husstanden ser det samme med en gang</li>
+          </ul>
+        </div>
+        <div class="shot"><div class="blob"></div><div class="phone"><img src="img/3-list.jpg" alt="Handlelista sortert etter avdeling" loading="lazy" width="590" height="1279"></div><img class="sticker" src="img/emoji/shopping_cart.png" alt="" style="right:10%;bottom:40px"></div>
+      </div>
+
+      <div class="feature flip">
+        <div>
+          <div class="eyebrow">Bytt middag</div>
+          <h2>Velg selv – og se prisen med en gang</h2>
+          <p class="lead" style="margin-top:18px">Lyst på noe annet? Bytt middag og se hvor mye billigere eller dyrere det blir. Handlelista oppdaterer seg selv.</p>
+        </div>
+        <div class="shot mint"><div class="blob"></div><div class="phone"><img src="img/5-pick.jpg" alt="Bytt middag med pris" loading="lazy" width="590" height="1279"></div><img class="sticker" src="img/emoji/spaghetti.png" alt="" style="left:8%;bottom:60px"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="eyebrow">Oppskriftene</div>
+          <h2>Enkle middager, steg for steg</h2>
+          <p class="lead" style="margin-top:18px">Kjente hverdagsretter som familien faktisk spiser – med mengder for akkurat dere, tid og pris per porsjon.</p>
+          <ul>
+            <li>Bare oppskrifter du kan lage med kjøkkenutstyret ditt</li>
+            <li>Lagre favorittene, så kommer de oftere</li>
+            <li>Legg inn familiens egne oppskrifter</li>
+          </ul>
+        </div>
+        <div class="shot"><div class="blob"></div><div class="phone"><img src="img/4-recipe.jpg" alt="Oppskrift med pris per porsjon" loading="lazy" width="590" height="1279"></div><img class="sticker" src="img/emoji/steaming_bowl.png" alt="" style="right:10%;top:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="save">
+        <div>
+          <div class="eyebrow" style="color:var(--beige)">Bånn i bøtta</div>
+          <div class="big">30–50 000 kr</div>
+          <p style="font-size:20px;margin:14px 0 6px">Så mye kan en familie spare i året ved å følge planene.*</p>
+          <p>Med fast handleliste går du oftere forbi snacks, brus og «det var jo på tilbud». Og appen viser hvor mye du sparer på matpakke i stedet for kjøpelunsj.</p>
+          <small>*Anslag. Hvor mye du sparer, avhenger av hvordan dere handler i dag.</small>
+        </div>
+        <img class="money" src="img/emoji/money_bag.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Tilpasset dere</div>
+        <h2>Laget for norske hjem</h2>
+      </div>
+      <div class="grid2">
+        <div class="tile">
+          <h3>Mat dere tåler og liker</h3>
+          <p>Velg allergier og kosthold, og hva dere ikke liker. Planen holder det unna – også for alle i husstanden.</p>
+          <div class="chips">
+            <span class="chip">Glutenfri</span><span class="chip">Laktosefri</span><span class="chip">Uten egg</span><span class="chip">Uten nøtter</span><span class="chip">Vegetar</span><span class="chip">Uten fisk</span>
+          </div>
+        </div>
+        <div class="tile">
+          <h3>Butikkene du handler i</h3>
+          <p>Priser fra norske dagligvarekjeder via Kassalapp. For kjeder som ikke deler priser, viser vi et anslag.</p>
+          <div class="chips" data-stores></div>
+        </div>
+        <div class="tile">
+          <h3>Del med husstanden</h3>
+          <p>Alle i husstanden ser den samme middagsplanen og handlelista. Det én krysser av, ser alle – så ingen kjøper melk to ganger.</p>
+        </div>
+        <div class="tile">
+          <h3>Tøm skapet</h3>
+          <p>Skriv inn det du har hjemme, så foreslår vi middager som bruker det. Mindre matsvinn, færre ekstra turer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sporsmal" style="padding-top:40px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Spørsmål og svar</div>
+        <h2>Det du lurer på</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Koster appen noe?</summary><p>Bånn appetitt er gratis å laste ned fra App Store.</p></details>
+        <details><summary>Trenger jeg en konto?</summary><p>Nei. Du kan bruke appen uten konto. Du trenger bare konto (med e-post) hvis du vil dele middagsplanen og handlelista med husstanden.</p></details>
+        <details><summary>Hvor kommer prisene fra?</summary><p>Prisene hentes fra norske dagligvarekjeder via Kassalapp. For kjeder som ikke deler priser, viser vi et anslag. Prisene i butikken kan avvike noe.</p></details>
+        <details><summary>Passer det for allergier og spesielle kosthold?</summary><p>Ja. Du kan velge blant annet glutenfritt, laktosefritt, uten egg, uten nøtter og vegetar, og legge inn ting du ikke liker. Er dere flere i husstanden, tar planen hensyn til alle.</p></details>
+        <details><summary>Kan vi være flere på samme plan?</summary><p>Ja. Lag en husstand og inviter de du bor med. Alle ser den samme middagsplanen og handlelista, og det én krysser av, ser alle med en gang.</p></details>
+        <details><summary>Finnes appen på Android?</summary><p data-android>Android-versjonen kommer snart på Google Play.</p></details>
+        <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:bannappetitt@gmail.com">bannappetitt@gmail.com</a>, så svarer vi så fort vi kan.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="last-ned" style="padding-top:20px">
+    <div class="wrap">
+      <div class="final">
+        <img src="img/logo.png" alt="" style="width:76px;height:76px;border-radius:18px;margin:0 auto 22px">
+        <h2>Hva blir det til middag?<br>Det vet du nå.</h2>
+        <p>Last ned Bånn appetitt og få ukas middager og handleliste på under ett minutt.</p>
+        <div class="badges" data-badges></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#" style="color:var(--ink)"><img src="img/logo.png" alt="">Bånn appetitt</a>
+      <p style="margin:12px 0 0">Elimaro Utvikling ANS · © <span data-year>2026</span></p>
+    </div>
+    <div class="links">
+      <a href="personvern/">Personvern</a>
+      <a href="mailto:bannappetitt@gmail.com">Kontakt</a>
+      <a href="https://apps.apple.com/no/app/id6830623007">App Store</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Lenker til butikkene. Når Android-appen er ute for alle på Google Play, sett PLAY_LIVE til true.
+  const APP_STORE = 'https://apps.apple.com/no/app/id6830623007';
+  const PLAY = 'https://play.google.com/store/apps/details?id=no.bannappetitt.app';
+  const PLAY_LIVE = false;
+
+  const apple = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.12 1.8-3.17-.98-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.45 2.09-1.47 2.55-.38 6.33 1.06 8.4.7 1.01 1.54 2.15 2.63 2.11 1.06-.04 1.46-.68 2.73-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.05.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.2-.84-2.23-3.38zM14.3 6.43c.58-.71.97-1.69.86-2.67-.84.03-1.85.56-2.45 1.26-.54.62-1.01 1.62-.88 2.58.93.07 1.88-.48 2.47-1.17z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.4l-3.9 2.2z"/><path fill="#FF3A44" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.5-.1l11.7-6.2z"/><path fill="#00F076" d="M16.8 8.6 5.1 2.4c-.6-.3-1.1-.3-1.5-.1l9.8 9.7 3.4-3.4z"/></svg>';
+  const badges = `
+    <a class="store" href="${APP_STORE}">${apple}<span><small>Last ned på</small><b>App Store</b></span></a>
+    <a class="store${PLAY_LIVE ? '' : ' soon'}" href="${PLAY_LIVE ? PLAY : '#'}" ${PLAY_LIVE ? '' : 'aria-disabled="true" tabindex="-1"'}>${play}<span><small>${PLAY_LIVE ? 'Last ned på' : 'Kommer snart på'}</small><b>Google Play</b></span></a>`;
+  document.querySelectorAll('[data-badges]').forEach((el) => { el.innerHTML = badges; });
+  if (PLAY_LIVE) document.querySelector('[data-android]').innerHTML = `Ja. <a href="${PLAY}">Last den ned på Google Play</a>.`;
+
+  // Middagsstripa (dobbel, så den går rundt uten opphold)
+  const dishes = [
+    ['lasagne', 'Lasagne'], ['kyllingklubber', 'Sprø kyllingklubber med ris'], ['pizza', 'Hjemmelaget pizza'],
+    ['fiskekaker', 'Fiskekaker med potet og gulrot'], ['bolognese', 'Spaghetti bolognese'], ['butterchicken', 'Butter chicken med ris'],
+    ['kjottkaker', 'Kjøttkaker i brun saus'], ['fajitas', 'Kyllingfajitas med paprika'], ['carbonara', 'Pasta carbonara'],
+    ['kyllinggryte', 'Kyllinggryte med sopp'], ['hamburger', 'Hjemmelagde hamburgere'], ['gulasj', 'Gulasjsuppe med brød'],
+    ['fiskegrateng', 'Fiskegrateng'], ['enchiladas', 'Kyllingenchiladas i form'],
+  ];
+  const fig = ([id, name]) => `<figure><img src="img/mat/${id}.jpg" alt="${name}" loading="lazy" width="170" height="170"><figcaption>${name}</figcaption></figure>`;
+  document.querySelector('[data-strip]').innerHTML = dishes.map(fig).join('') + dishes.map(fig).join('');
+
+  const stores = ['Rema 1000', 'Kiwi', 'Extra', 'Coop Prix', 'Coop Mega', 'Obs', 'Meny', 'Spar', 'Joker', 'Bunnpris'];
+  document.querySelector('[data-stores]').innerHTML = stores.map((s) => `<span class="chip">${s}</span>`).join('');
+
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+  // Toppmenyen får lys bakgrunn når man har scrollet forbi toppbildet
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > window.innerHeight * 0.6);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
